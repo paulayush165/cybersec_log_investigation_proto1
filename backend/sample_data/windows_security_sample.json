@@ -1,0 +1,41 @@
+[
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-10-12T14:15:01Z",
+    "TargetUserName": "Administrator",
+    "IpAddress": "192.168.1.185",
+    "IpPort": 52140,
+    "WorkstationName": "WIN-SRV-01",
+    "Status": "0xC000006D"
+  },
+  {
+    "EventID": 4625,
+    "TimeCreated": "2026-10-12T14:15:10Z",
+    "TargetUserName": "Administrator",
+    "IpAddress": "192.168.1.185",
+    "IpPort": 52142,
+    "WorkstationName": "WIN-SRV-01",
+    "Status": "0xC000006D"
+  },
+  {
+    "EventID": 4624,
+    "TimeCreated": "2026-10-12T14:15:30Z",
+    "TargetUserName": "Administrator",
+    "IpAddress": "192.168.1.185",
+    "IpPort": 52144,
+    "WorkstationName": "WIN-SRV-01",
+    "LogonType": 3
+  },
+  {
+    "EventID": 4672,
+    "TimeCreated": "2026-10-12T14:15:31Z",
+    "TargetUserName": "Administrator",
+    "WorkstationName": "WIN-SRV-01"
+  },
+  {
+    "EventID": 4720,
+    "TimeCreated": "2026-10-12T14:16:00Z",
+    "TargetUserName": "persistence_admin",
+    "WorkstationName": "WIN-SRV-01"
+  }
+]

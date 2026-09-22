@@ -1,0 +1,25 @@
+# Core data validation and configuration
+pydantic>=2.6.0
+pydantic-settings>=2.2.1
+python-dotenv>=1.0.1
+python-dateutil>=2.9.0
+
+# Database and persistence
+sqlalchemy>=2.0.28
+psycopg2-binary>=2.9.9
+
+# Data analysis and ML anomaly detection
+pandas>=2.2.1
+scikit-learn>=1.4.1
+
+# Frontend dashboard and visualizations
+streamlit>=1.32.0
+plotly>=5.20.0
+
+# AI providers (optional live mode)
+google-genai>=0.1.1
+openai>=1.14.0
+
+# Testing and coverage
+pytest>=8.1.0
+pytest-cov>=4.1.0

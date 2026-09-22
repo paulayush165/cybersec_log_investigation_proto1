@@ -1,0 +1,60 @@
+# Python virtual environment & bytecode
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Secrets & Environment Variables (CRITICAL)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*.crt
+
+# SQLite & Local Databases
+*.db
+*.sqlite
+*.sqlite3
+cybersec_investigation.db
+
+# Test & Coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+nosetests.xml
+coverage.xml
+
+# Streamlit Local Cache & Credentials
+.streamlit/secrets.toml
+*.log
+logs/
+
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SpecKit backups
+.specify/memory/*.backup
