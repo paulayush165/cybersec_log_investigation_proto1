@@ -56,6 +56,9 @@ logs/
 Thumbs.db
 desktop.ini
 
-# SpecKit backups
-.specify/memory/*.backup
+# SpecKit folder
+.specify/
 
+# Generated PDF documentation and generation script
+*.pdf
+generate_pdf_documentation.py
