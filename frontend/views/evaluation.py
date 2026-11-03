@@ -1,4 +1,4 @@
-"""Academic Evaluation and Benchmark Scorecard View."""
+"""Performance and Accuracy Benchmark Scorecard View."""
 import os
 import streamlit as st
 import pandas as pd
@@ -15,33 +15,32 @@ from frontend.components import render_metric_card
 
 
 def render_evaluation_view(session: Session):
-    st.subheader("📊 Academic Evaluation & Benchmark Scorecard")
-    st.write("Quantitative evaluation metrics for MCA Minor project viva and academic presentation.")
+    st.markdown("<div class='page-title'>⚡ Performance & Accuracy Benchmark</div>", unsafe_allow_html=True)
+    st.markdown("<div class='page-caption'>Comprehensive quantitative metrics evaluating threat detection accuracy, latency, and AI citation grounding fidelity against ground-truth datasets.</div>", unsafe_allow_html=True)
 
     evaluator = BenchmarkEvaluator()
     detection_engine = DetectionEngine()
     correlation_engine = CorrelationEngine()
     normalizer = EventNormalizer()
 
-    st.markdown("---")
-    st.markdown("### 🧪 Benchmark Test Suite: Attack Detection & Grounding")
+    st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
+    st.markdown("### 🧪 Benchmark Test Execution")
 
-    if st.button("🚀 Run Live Academic Evaluation Benchmark", type="primary"):
+    if st.button("🚀 Run System Benchmark Suite", type="primary"):
         sample_path = os.path.join(os.path.dirname(__file__), "..", "..", "backend", "sample_data", "linux_auth_attack.log")
         if not os.path.exists(sample_path):
-            st.error("Sample dataset not found.")
+            st.error("Benchmark sample dataset not found.")
             return
 
         with open(sample_path, "r", encoding="utf-8") as f:
             log_content = f.read()
 
-        with st.spinner("Running benchmark dataset through detection, correlation, and AI grounding verification..."):
+        with st.spinner("Executing pipeline through parser, detection, correlation, and citation verification engines..."):
             parser = LinuxAuthParser()
             token_dicts = parser.parse_text(log_content)
             events = normalizer.normalize_batch(token_dicts)
 
             # Ground truth for sample attack log (10 events: 6 brute force + 1 success + 1 session + 1 sudo + 1 useradd)
-            # Attack events: indices 0..5 (brute force), 6 (spray success), 8 (sudo), 9 (useradd) -> 9 attack events, 1 benign (session open)
             y_true = [1, 1, 1, 1, 1, 1, 1, 0, 1, 1]
             
             # Predict
@@ -73,7 +72,8 @@ def render_evaluation_view(session: Session):
         audit = results["audit_report"]
 
         # Scorecard Row 1: Detection Metrics
-        st.markdown("##### 1. Threat Detection Accuracy (Ground Truth Benchmark)")
+        st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
+        st.markdown("##### 1. Threat Detection Accuracy (Ground Truth Verification)")
         c1, c2, c3, c4 = st.columns(4)
         render_metric_card(c1, f"{metrics['precision'] * 100:.1f}%", "Precision")
         render_metric_card(c2, f"{metrics['recall'] * 100:.1f}%", "Recall")
@@ -81,14 +81,15 @@ def render_evaluation_view(session: Session):
         render_metric_card(c4, f"{metrics['accuracy'] * 100:.1f}%", "Overall Accuracy")
 
         # Scorecard Row 2: AI Grounding & Latency
-        st.markdown("##### 2. AI Evidence-Grounding & Pipeline Performance")
+        st.markdown("<div style='margin-top: 1.2rem;'></div>", unsafe_allow_html=True)
+        st.markdown("##### 2. AI Evidence Grounding & Pipeline Performance")
         c5, c6, c7, c8 = st.columns(4)
         render_metric_card(c5, f"{audit['grounding_fidelity_score'] * 100:.1f}%", "AI Grounding Score")
         render_metric_card(c6, f"{audit['hallucinated_citations_count']}", "Hallucinated IDs (Target: 0)")
-        render_metric_card(c7, f"{latency['total_latency_ms']:.1f} ms", "Total Pipeline Latency")
+        render_metric_card(c7, f"{latency['total_latency_ms']:.1f} ms", "Pipeline Latency")
         render_metric_card(c8, f"{latency['throughput_events_per_sec']:.0f} ev/s", "Throughput")
 
-        st.markdown("---")
+        st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
         col_cm, col_table = st.columns([1, 1])
 
         with col_cm:
@@ -105,23 +106,27 @@ def render_evaluation_view(session: Session):
                 cm_df,
                 text_auto=True,
                 color_continuous_scale="Blues",
-                title="Confusion Matrix"
+                title="Detection Classification Matrix"
             )
-            fig_cm.update_layout(margin=dict(l=20, r=20, t=40, b=20), paper_bgcolor="rgba(0,0,0,0)")
+            fig_cm.update_layout(
+                margin=dict(l=20, r=20, t=40, b=20),
+                paper_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif")
+            )
             st.plotly_chart(fig_cm, use_container_width=True)
 
         with col_table:
-            st.markdown("##### Academic Benchmark Summary Table")
+            st.markdown("##### Benchmark Performance Metrics Table")
             summary_table = pd.DataFrame([
                 {"Metric": "True Positives (TP)", "Value": str(metrics["true_positives"])},
                 {"Metric": "False Positives (FP)", "Value": str(metrics["false_positives"])},
                 {"Metric": "True Negatives (TN)", "Value": str(metrics["true_negatives"])},
                 {"Metric": "False Negatives (FN)", "Value": str(metrics["false_negatives"])},
-                {"Metric": "AI Valid Event Citations", "Value": str(audit["valid_citations_count"])},
-                {"Metric": "AI Fabricated Event IDs", "Value": str(audit["hallucinated_citations_count"])},
-                {"Metric": "Detection Latency", "Value": f"{latency['detection_latency_ms']} ms"},
-                {"Metric": "Correlation Latency", "Value": f"{latency['correlation_latency_ms']} ms"}
+                {"Metric": "Verified AI Event Citations", "Value": str(audit["valid_citations_count"])},
+                {"Metric": "Hallucinated Event Citations", "Value": str(audit["hallucinated_citations_count"])},
+                {"Metric": "Detection Engine Latency", "Value": f"{latency['detection_latency_ms']} ms"},
+                {"Metric": "Correlation Engine Latency", "Value": f"{latency['correlation_latency_ms']} ms"}
             ])
             st.dataframe(summary_table, use_container_width=True, hide_index=True)
     else:
-        st.info("Click **Run Live Academic Evaluation Benchmark** above to evaluate the platform against benchmark ground truth.")
+        st.info("Click **Run System Benchmark Suite** above to evaluate the platform against benchmark ground truth.")

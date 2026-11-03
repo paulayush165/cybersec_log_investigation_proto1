@@ -7,14 +7,14 @@ from backend.database.repositories import EventRepository
 
 
 def render_explorer_view(session: Session):
-    st.subheader("🔍 Normalized Event Explorer (Common Event Model)")
-    st.write("Browse, search, and filter normalized security events stored in PostgreSQL/SQLite.")
+    st.markdown("<div class='page-title'>🔍 Event Explorer (CEM)</div>", unsafe_allow_html=True)
+    st.markdown("<div class='page-caption'>Browse, filter, and inspect normalized security events mapped to the unified Common Event Model.</div>", unsafe_allow_html=True)
 
     event_repo = EventRepository(session)
     events = event_repo.get_all(limit=1000)
 
     if not events:
-        st.info("No events found in database. Ingest logs from the **Upload & Ingest** view first.")
+        st.info("No events found in database. Ingest logs from **Log Ingestion** first.")
         return
 
     # Filter Bar
@@ -26,9 +26,9 @@ def render_explorer_view(session: Session):
         severities = ["ALL"] + ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
         selected_sev = st.selectbox("Severity", severities)
     with c3:
-        user_search = st.text_input("Filter by Username")
+        user_search = st.text_input("Filter by Username", placeholder="e.g. root, admin")
     with c4:
-        ip_search = st.text_input("Filter by IP")
+        ip_search = st.text_input("Filter by IP Address", placeholder="e.g. 192.168.1.")
 
     # Apply Filters
     filtered = events
@@ -41,7 +41,7 @@ def render_explorer_view(session: Session):
     if ip_search:
         filtered = [e for e in filtered if (e.source_ip and ip_search in e.source_ip) or (e.destination_ip and ip_search in e.destination_ip)]
 
-    st.write(f"Showing **{len(filtered)}** of **{len(events)}** events:")
+    st.write(f"Displaying **{len(filtered)}** of **{len(events)}** normalized events:")
 
     # Build DataFrame
     df_data = [

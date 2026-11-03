@@ -1,4 +1,4 @@
-"""Reusable UI components for Streamlit Dashboard."""
+"""Reusable UI components for LogD.Tech Platform."""
 import html
 import streamlit as st
 from backend.models.events import SeverityLevel
@@ -35,14 +35,17 @@ def render_incident_card(incident):
         f"""
         <div class="sec-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="margin: 0; color: #f0f6fc;">{html.escape(incident.title)}</h4>
-                <div>{sev_badge} <span style="font-size: 0.8rem; color: #8b949e; margin-left: 8px;">[{html.escape(status_str)}]</span></div>
+                <h4 style="margin: 0; color: #f8fafc; font-size: 1.05rem; font-weight: 700;">{html.escape(incident.title)}</h4>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    {sev_badge}
+                    <span style="font-size: 0.75rem; color: #94a3b8; background: rgba(30, 41, 59, 0.7); padding: 2px 8px; border-radius: 4px; border: 1px solid #334155;">{html.escape(status_str)}</span>
+                </div>
             </div>
-            <p style="margin: 4px 0; color: #8b949e; font-size: 0.85rem;">
-                <strong>First Seen:</strong> {time_str} | <strong>Confidence:</strong> {incident.confidence * 100:.0f}%
+            <p style="margin: 4px 0; color: #94a3b8; font-size: 0.82rem;">
+                <strong>First Seen:</strong> {time_str} &nbsp;|&nbsp; <strong>Detection Confidence:</strong> {incident.confidence * 100:.0f}%
             </p>
-            <p style="margin: 6px 0; color: #c9d1d9; font-size: 0.9rem;">
-                <strong>Detection Reasons:</strong> {html.escape(', '.join(incident.detection_reasons[:2]))}
+            <p style="margin: 6px 0 0 0; color: #cbd5e1; font-size: 0.88rem; line-height: 1.5;">
+                <strong>Key Triggers:</strong> {html.escape(', '.join(incident.detection_reasons[:2]))}
             </p>
         </div>
         """,

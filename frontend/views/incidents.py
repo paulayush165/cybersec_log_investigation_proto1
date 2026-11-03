@@ -8,8 +8,8 @@ from frontend.components import render_severity_badge
 
 
 def render_incidents_view(session: Session):
-    st.subheader("📁 Correlated Incidents Management")
-    st.write("Review consolidated multi-stage security incidents and select an incident for forensic investigation.")
+    st.markdown("<div class='page-title'>📁 Incident Center</div>", unsafe_allow_html=True)
+    st.markdown("<div class='page-caption'>Review correlated multi-stage security incidents, triage statuses, and select an incident for deep-dive investigation.</div>", unsafe_allow_html=True)
 
     incident_repo = IncidentRepository(session)
     incidents = incident_repo.get_all()
@@ -24,9 +24,14 @@ def render_incidents_view(session: Session):
         for inc in incidents
     }
     
+    current_active = st.session_state.get("active_incident_id", list(incident_options.keys())[0])
+    if current_active not in incident_options:
+        current_active = list(incident_options.keys())[0]
+
     selected_id = st.selectbox(
-        "Select Active Incident to Investigate",
+        "Active Incident",
         options=list(incident_options.keys()),
+        index=list(incident_options.keys()).index(current_active),
         format_func=lambda x: incident_options[x]
     )
 
@@ -34,8 +39,8 @@ def render_incidents_view(session: Session):
     active_inc = incident_repo.get_by_id(selected_id)
 
     if active_inc:
-        st.markdown("---")
-        c1, c2, c3 = st.columns([3, 1, 1])
+        st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
+        c1, c2, c3 = st.columns([3, 1, 1.2])
         with c1:
             st.markdown(f"### {active_inc.title}")
         with c2:
@@ -43,7 +48,7 @@ def render_incidents_view(session: Session):
         with c3:
             current_status = active_inc.status.value
             new_status = st.selectbox(
-                "Status",
+                "Lifecycle Status",
                 ["OPEN", "INVESTIGATING", "RESOLVED", "FALSE_POSITIVE"],
                 index=["OPEN", "INVESTIGATING", "RESOLVED", "FALSE_POSITIVE"].index(current_status),
                 key=f"status_{active_inc.incident_id}"
@@ -51,19 +56,38 @@ def render_incidents_view(session: Session):
             if new_status != current_status:
                 active_inc.status = IncidentStatus(new_status)
                 incident_repo.save(active_inc)
-                st.success(f"Updated status to {new_status}")
+                session.commit()
+                st.success(f"Status updated to {new_status}")
                 st.rerun()
 
-        st.markdown(f"**Time Span:** `{active_inc.first_seen.strftime('%Y-%m-%d %H:%M:%S UTC')}` to `{active_inc.last_seen.strftime('%Y-%m-%d %H:%M:%S UTC')}` | **Confidence Score:** `{active_inc.confidence * 100:.0f}%`")
+        st.markdown(f"**Temporal Window:** `{active_inc.first_seen.strftime('%Y-%m-%d %H:%M:%S UTC')}` → `{active_inc.last_seen.strftime('%Y-%m-%d %H:%M:%S UTC')}` &nbsp;|&nbsp; **Correlation Confidence:** `{active_inc.confidence * 100:.0f}%`")
         
-        st.markdown("##### Involved Entities")
-        ent_cols = st.columns(len(active_inc.involved_entities) if active_inc.involved_entities else 1)
-        for idx, ent in enumerate(active_inc.involved_entities):
-            with ent_cols[idx]:
-                st.markdown(f"🏷️ **{ent.entity_type.upper()}:** `{ent.entity_value}` ({ent.role})")
+        st.markdown("##### Correlated Entities")
+        if active_inc.involved_entities:
+            ent_cols = st.columns(min(len(active_inc.involved_entities), 4))
+            for idx, ent in enumerate(active_inc.involved_entities):
+                with ent_cols[idx % 4]:
+                    st.markdown(f"🏷️ **{ent.entity_type.upper()}:** `{ent.entity_value}` ({ent.role})")
+        else:
+            st.caption("No specific entities recorded.")
 
+        st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### Triggered Detection Rules & MITRE Tactics")
         for reason in active_inc.detection_reasons:
             st.markdown(f"- ⚠️ {reason}")
 
-        st.info("👉 Use the **Incident Timeline**, **Forensic Evidence**, and **AI Investigation** tabs to inspect this incident in depth.")
+        st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
+        st.markdown("##### Investigation Deep Dives")
+        col_nav1, col_nav2, col_nav3 = st.columns(3)
+        with col_nav1:
+            if st.button("⏱️ View Chronological Timeline", use_container_width=True):
+                st.session_state["nav_page"] = "⏱️ Timeline Visualizer"
+                st.rerun()
+        with col_nav2:
+            if st.button("🔬 Inspect Forensic Evidence", use_container_width=True):
+                st.session_state["nav_page"] = "🔬 Forensic Evidence"
+                st.rerun()
+        with col_nav3:
+            if st.button("🤖 Launch AI Co-Pilot Report", use_container_width=True, type="primary"):
+                st.session_state["nav_page"] = "🤖 AI Co-Pilot"
+                st.rerun()

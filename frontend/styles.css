@@ -1,110 +1,391 @@
-/* AI Cybersecurity Log Investigation Platform - Sleek Dark Theme Styles */
+/* ==========================================================================
+   LogD.Tech - Enterprise Security Log Intelligence Platform
+   Minimalist Professional Dark Design System
+   ========================================================================== */
 
 :root {
-    --bg-primary: #0e1117;
-    --bg-card: #161b22;
-    --bg-card-hover: #1f242c;
-    --border-color: #30363d;
-    --text-primary: #f0f6fc;
-    --text-muted: #8b949e;
-    --accent-blue: #58a6ff;
-    --accent-red: #f85149;
-    --accent-orange: #d29922;
-    --accent-green: #3fb950;
-    --accent-purple: #bc8cff;
+    --bg-main: #090d16;
+    --bg-surface: #0f172a;
+    --bg-card: #131d31;
+    --bg-card-hover: #18243c;
+    --border-subtle: #1e293b;
+    --border-highlight: #334155;
+    --border-focus: #3b82f6;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-indigo: #6366f1;
+    --accent-purple: #a855f7;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-/* Base Card Styling */
-.sec-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    transition: all 0.2s ease-in-out;
+/* Global Container Tweaks */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1350px !important;
 }
 
-.sec-card:hover {
-    border-color: #58a6ff66;
-    background-color: var(--bg-card-hover);
+/* Brand Header in Sidebar */
+.brand-container {
+    padding: 0.5rem 0.2rem 1.2rem 0.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.2rem;
+}
+
+.brand-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.brand-title .brand-accent {
+    color: var(--accent-blue);
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 1.5rem;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    margin-bottom: 0.8rem;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.team-credits {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.team-credits strong {
+    color: var(--text-secondary);
+}
+
+/* Hero Section */
+.hero-wrapper {
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 2.2rem 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 860px;
+    margin-bottom: 1.2rem;
 }
 
 /* Metric Display Cards */
 .metric-card {
-    background: linear-gradient(145deg, #161b22, #1c222b);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 16px 20px;
-    text-align: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    text-align: left;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card:hover {
+    border-color: var(--border-highlight);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.3);
 }
 
 .metric-card .metric-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent-blue);
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
     margin-bottom: 4px;
 }
 
 .metric-card .metric-label {
-    font-size: 0.85rem;
-    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
 }
 
-/* Severity Badges */
-.badge {
+/* Standard Content Card */
+.sec-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.sec-card:hover {
+    border-color: var(--border-highlight);
+    background-color: var(--bg-card-hover);
+}
+
+/* Feature Grid Card */
+.feature-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.4rem;
+    height: 100%;
+    transition: all 0.2s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 600;
+}
+
+.feature-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+}
+
+.feature-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+/* Pipeline Step Cards */
+.pipeline-step {
+    background-color: rgba(19, 29, 49, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    height: 100%;
+    position: relative;
+}
+
+.pipeline-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+    margin-bottom: 0.35rem;
+}
+
+.pipeline-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+}
+
+.pipeline-detail {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* Refined Severity Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
 }
 
 .badge-critical {
-    background-color: rgba(248, 81, 73, 0.2);
-    color: #f85149;
-    border: 1px solid rgba(248, 81, 73, 0.4);
+    background-color: rgba(244, 63, 94, 0.15);
+    color: #fda4af;
+    border: 1px solid rgba(244, 63, 94, 0.35);
 }
 
 .badge-high {
-    background-color: rgba(210, 153, 34, 0.2);
-    color: #d29922;
-    border: 1px solid rgba(210, 153, 34, 0.4);
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
 .badge-medium {
-    background-color: rgba(88, 166, 255, 0.2);
-    color: #58a6ff;
-    border: 1px solid rgba(88, 166, 255, 0.4);
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
 }
 
 .badge-low {
-    background-color: rgba(63, 185, 80, 0.2);
-    color: #3fb950;
-    border: 1px solid rgba(63, 185, 80, 0.4);
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
 .badge-info {
-    background-color: rgba(139, 148, 158, 0.2);
-    color: #8b949e;
-    border: 1px solid rgba(139, 148, 158, 0.4);
+    background-color: rgba(100, 116, 139, 0.15);
+    color: #cbd5e1;
+    border: 1px solid rgba(100, 116, 139, 0.35);
 }
 
-/* AI Hypothesis and Evidence Callouts */
+/* Forensic Evidence & AI Callout Boxes */
 .evidence-callout {
-    background-color: #0d1117;
-    border-left: 4px solid var(--accent-green);
-    padding: 12px 16px;
-    border-radius: 0 6px 6px 0;
-    margin: 10px 0;
+    background-color: rgba(16, 185, 129, 0.06);
+    border-left: 3px solid var(--accent-emerald);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
 .inference-callout {
-    background-color: #0d1117;
-    border-left: 4px solid var(--accent-purple);
-    padding: 12px 16px;
-    border-radius: 0 6px 6px 0;
-    margin: 10px 0;
+    background-color: rgba(168, 85, 247, 0.06);
+    border-left: 3px solid var(--accent-purple);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Section Header Typography */
+.page-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.page-caption {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* Code Snippet & Entity Styling */
+code {
+    font-family: var(--font-mono) !important;
+    background-color: rgba(30, 41, 59, 0.7) !important;
+    border: 1px solid rgba(51, 65, 85, 0.5) !important;
+    border-radius: 4px !important;
+    padding: 0.15rem 0.35rem !important;
+    font-size: 0.85em !important;
+}
+
+/* Streamlit Button Tweaks */
+button[kind="primary"] {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    transition: all 0.2s ease !important;
+}
+
+button[kind="primary"]:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+button[kind="secondary"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+    font-weight: 500 !important;
+}
+
+button[kind="secondary"]:hover {
+    border-color: var(--border-highlight) !important;
+    background-color: var(--bg-card-hover) !important;
 }
