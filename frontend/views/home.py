@@ -13,7 +13,7 @@ def render_home_view(session: Session):
     st.markdown(
         """
         <div class="hero-wrapper">
-            <div class="hero-badge">● LogD.Tech Intelligence Platform</div>
+            <div class="hero-badge">LogD.Tech Intelligence Platform</div>
             <div class="hero-title">Evidence-Grounded Threat Detection & Incident Investigation</div>
             <div class="hero-subtitle">
                 An enterprise-grade security log intelligence platform that normalizes heterogeneous telemetry, 
@@ -223,20 +223,19 @@ def render_home_view(session: Session):
     # 6. System Architecture & Credits Footer
     st.markdown(
         """
-        <div class="sec-card" style="background: rgba(15, 23, 42, 0.4); border-color: #1e293b;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-                <div>
-                    <strong style="color: #ffffff; font-size: 0.95rem;">LogD.Tech Security Architecture</strong><br>
-                    <span style="color: #64748b; font-size: 0.8rem;">
-                        Engineered with Python 3.11+, SQLAlchemy 2.0, PostgreSQL/SQLite, Scikit-learn, Plotly & Streamlit.
-                    </span>
+        <div class="sec-card footer-card">
+            <div>
+                <div class="footer-title">LogD.Tech Security Architecture</div>
+                <div class="footer-sub">
+                    Engineered with Python 3.11+, SQLAlchemy 2.0, PostgreSQL/SQLite, Scikit-learn, Plotly &amp; Streamlit.
                 </div>
-                <div style="text-align: right;">
-                    <span style="color: #94a3b8; font-size: 0.82rem;">Developed by</span><br>
-                    <strong style="color: #e2e8f0; font-size: 0.88rem;">Ayush Paul & Rishutosh Singh</strong>
-                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-sub">Developed by</div>
+                <div class="footer-title">Ayush Paul &amp; Rishutosh Singh</div>
             </div>
         </div>
         """,
         unsafe_allow_html=True
     )
+

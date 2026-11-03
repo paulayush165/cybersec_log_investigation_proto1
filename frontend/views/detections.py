@@ -27,9 +27,9 @@ def render_detections_view(session: Session):
         with st.expander(f"[{alert.severity.value}] {alert.rule_id}: {alert.rule_name} — {alert.detected_at.strftime('%H:%M:%S UTC')}", expanded=True):
             st.markdown(
                 f"""
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <div>{sev_badge} <strong style="font-size: 1.05rem; margin-left: 8px; color: #f8fafc;">{alert.rule_name}</strong></div>
-                    <span style="color: #94a3b8; font-size: 0.82rem;">{alert.detected_at.strftime('%Y-%m-%d %H:%M:%S UTC')}</span>
+                <div class="card-head">
+                    <div>{sev_badge} <strong class="card-title" style="margin-left: 8px;">{alert.rule_name}</strong></div>
+                    <span class="card-time">{alert.detected_at.strftime('%Y-%m-%d %H:%M:%S UTC')}</span>
                 </div>
                 """,
                 unsafe_allow_html=True

@@ -34,18 +34,19 @@ def render_incident_card(incident):
     st.markdown(
         f"""
         <div class="sec-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <h4 style="margin: 0; color: #f8fafc; font-size: 1.05rem; font-weight: 700;">{html.escape(incident.title)}</h4>
-                <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="card-head">
+                <h4 class="card-title">{html.escape(incident.title)}</h4>
+                <div class="card-head-right">
                     {sev_badge}
-                    <span style="font-size: 0.75rem; color: #94a3b8; background: rgba(30, 41, 59, 0.7); padding: 2px 8px; border-radius: 4px; border: 1px solid #334155;">{html.escape(status_str)}</span>
+                    <span class="pill">{html.escape(status_str)}</span>
                 </div>
             </div>
-            <p style="margin: 4px 0; color: #94a3b8; font-size: 0.82rem;">
-                <strong>First Seen:</strong> {time_str} &nbsp;|&nbsp; <strong>Detection Confidence:</strong> {incident.confidence * 100:.0f}%
-            </p>
-            <p style="margin: 6px 0 0 0; color: #cbd5e1; font-size: 0.88rem; line-height: 1.5;">
-                <strong>Key Triggers:</strong> {html.escape(', '.join(incident.detection_reasons[:2]))}
+            <div class="card-meta">
+                <span><strong>First seen</strong>{time_str}</span>
+                <span><strong>Confidence</strong>{incident.confidence * 100:.0f}%</span>
+            </div>
+            <p class="card-body">
+                <strong>Triggers</strong>{html.escape(', '.join(incident.detection_reasons[:2]))}
             </p>
         </div>
         """,

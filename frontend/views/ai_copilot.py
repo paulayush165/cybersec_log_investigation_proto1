@@ -81,15 +81,15 @@ def render_ai_copilot_view(session: Session):
         valid_cnt = audit_report.get("valid_citations_count", 0)
         invalid_cnt = audit_report.get("hallucinated_citations_count", 0)
 
-        badge_color = "#10b981" if invalid_cnt == 0 else "#f59e0b"
+        is_clean = invalid_cnt == 0
         st.markdown(
             f"""
-            <div style="background: #131d31; border: 1px solid {badge_color}; border-radius: 8px; padding: 12px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="audit-banner{' is-warn' if not is_clean else ''}">
                 <div>
-                    <strong style="color: {badge_color}; font-size: 0.92rem;">🛡️ Grounding Verification Audit:</strong> 
-                    <span style="color: #f8fafc; font-size: 0.88rem; margin-left: 6px;">{score:.1f}% Grounded ({valid_cnt} verified citations, {invalid_cnt} hallucinated)</span>
+                    <span class="audit-title">Grounding verification</span>
+                    <span class="audit-detail">{score:.1f}% grounded · {valid_cnt} verified citations · {invalid_cnt} hallucinated</span>
                 </div>
-                <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: {badge_color}; border: 1px solid rgba(16, 185, 129, 0.35);">100% EVIDENCE GROUNDED</span>
+                <span class="badge {'badge-low' if is_clean else 'badge-high'}">{'100% evidence grounded' if is_clean else 'review required'}</span>
             </div>
             """,
             unsafe_allow_html=True
@@ -107,8 +107,8 @@ def render_ai_copilot_view(session: Session):
                 st.markdown(
                     f"""
                     <div class="evidence-callout">
-                        <div style="color: #f8fafc; font-size: 0.9rem; font-weight: 500;">{item['claim']}</div>
-                        <div style="color: #94a3b8; font-size: 0.78rem; margin-top: 4px;">Verified Citations: {eids_str or 'None'}</div>
+                        <div class="callout-title">{item['claim']}</div>
+                        <div class="callout-meta">Verified citations: {eids_str or 'None'}</div>
                     </div>
                     """,
                     unsafe_allow_html=True
@@ -125,8 +125,8 @@ def render_ai_copilot_view(session: Session):
                 st.markdown(
                     f"""
                     <div class="inference-callout">
-                        <div style="color: #f8fafc; font-weight: 500; font-size: 0.9rem;">{item['inference']}</div>
-                        <div style="color: #94a3b8; font-size: 0.78rem; margin-top: 4px;"><strong>Basis:</strong> {item.get('basis', 'Correlated signals')}</div>
+                        <div class="callout-title">{item['inference']}</div>
+                        <div class="callout-meta"><strong>Basis:</strong> {item.get('basis', 'Correlated signals')}</div>
                     </div>
                     """,
                     unsafe_allow_html=True

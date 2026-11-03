@@ -1,0 +1,24 @@
+# LogD.Tech — minimalist UI theme (matches frontend/styles.css tokens)
+[theme]
+base = "dark"
+primaryColor = "#7c8cff"
+backgroundColor = "#09090b"
+secondaryBackgroundColor = "#121216"
+textColor = "#f4f4f5"
+linkColor = "#9aa6ff"
+borderColor = "#24242c"
+dataframeBorderColor = "#24242c"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+showSidebarBorder = true
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+codeFont = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+
+[theme.sidebar]
+backgroundColor = "#0e0e12"
+secondaryBackgroundColor = "#15151a"
+borderColor = "#24242c"
+
+[client]
+toolbarMode = "minimal"

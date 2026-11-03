@@ -50,19 +50,19 @@ def render_overview_view(session: Session):
                 values="Count",
                 color="Severity",
                 color_discrete_map={
-                    "CRITICAL": "#f43f5e",
-                    "HIGH": "#f59e0b",
-                    "MEDIUM": "#3b82f6",
-                    "LOW": "#10b981",
-                    "INFO": "#94a3b8"
+                    "CRITICAL": "#fb7185",
+                    "HIGH": "#fbbf24",
+                    "MEDIUM": "#60a5fa",
+                    "LOW": "#34d399",
+                    "INFO": "#a1a1aa"
                 },
-                hole=0.45
+                hole=0.55
             )
             fig_sev.update_layout(
                 margin=dict(l=20, r=20, t=20, b=20),
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-                legend=dict(font=dict(color="#f8fafc"))
+                font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
+                legend=dict(font=dict(color="#f4f4f5"))
             )
             st.plotly_chart(fig_sev, use_container_width=True)
         else:
@@ -86,8 +86,8 @@ def render_overview_view(session: Session):
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
                 font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-                xaxis=dict(gridcolor="#1e293b", tickfont=dict(color="#94a3b8")),
-                yaxis=dict(tickfont=dict(color="#f8fafc"))
+                xaxis=dict(gridcolor="#22222a", tickfont=dict(color="#a1a1aa")),
+                yaxis=dict(tickfont=dict(color="#f4f4f5"))
             )
             st.plotly_chart(fig_rules, use_container_width=True)
         else:

@@ -1,5 +1,6 @@
-"""Unit tests for Log Parsers."""
+"""Unit tests for Log Parsers and Automated Environment Detector."""
 from backend.parsers.linux_auth import LinuxAuthParser
+from backend.parsers.detector import LogFormatDetector
 from backend.models.events import SourceType, EventAction, EventType
 
 
@@ -88,3 +89,37 @@ def test_windows_sec_parser():
     assert result["source_ip"] == "192.168.1.185"
     assert result["action"] == "FAILED"
     assert result["severity"] == "HIGH"
+
+
+def test_log_format_detector_linux_auth():
+    sample = "Oct 12 14:00:10 srv-linux-01 sshd[10201]: Failed password for invalid user admin from 192.168.1.185 port 41230 ssh2\n" \
+             "Oct 12 14:00:25 srv-linux-01 sshd[10203]: Accepted password for root from 192.168.1.185 port 41232 ssh2"
+    det = LogFormatDetector.detect(sample)
+    assert det.format_key == "linux_auth"
+    assert det.confidence > 0.8
+    assert det.parser_class.__name__ == "LinuxAuthParser"
+
+
+def test_log_format_detector_apache_web():
+    sample = '192.168.1.50 - - [12/Oct/2026:14:00:01 +0000] "GET / HTTP/1.1" 200 4520 "-" "Mozilla/5.0"\n' \
+             '192.168.1.50 - admin [12/Oct/2026:14:00:15 +0000] "POST /login.php HTTP/1.1" 401 512 "-" "Mozilla/5.0"'
+    det = LogFormatDetector.detect(sample)
+    assert det.format_key == "apache_web"
+    assert det.confidence > 0.8
+    assert det.parser_class.__name__ == "ApacheWebParser"
+
+
+def test_log_format_detector_firewall():
+    sample = "Oct 12 14:10:01 firewall-01 kernel: [UFW BLOCK] IN=eth0 OUT=eth1 SRC=192.168.1.185 DST=45.33.32.156 LEN=60 PROTO=TCP SPT=49152 DPT=4444"
+    det = LogFormatDetector.detect(sample)
+    assert det.format_key == "firewall_network"
+    assert det.confidence > 0.8
+    assert det.parser_class.__name__ == "FirewallLogParser"
+
+
+def test_log_format_detector_windows_json():
+    sample = '[{"EventID": 4625, "TimeCreated": "2026-10-12T14:15:01Z", "TargetUserName": "Administrator", "IpAddress": "192.168.1.185"}]'
+    det = LogFormatDetector.detect(sample)
+    assert det.format_key == "windows_security"
+    assert det.confidence > 0.9
+    assert det.parser_class.__name__ == "WindowsSecurityParser"

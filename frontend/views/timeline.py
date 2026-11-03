@@ -63,21 +63,22 @@ def render_timeline_view(session: Session):
         size=[12] * len(df),
         hover_data=["Order", "Action", "Actor / User", "Message"],
         color_discrete_map={
-            "CRITICAL": "#f43f5e",
-            "HIGH": "#f59e0b",
-            "MEDIUM": "#3b82f6",
-            "LOW": "#10b981",
-            "INFO": "#94a3b8"
+            "CRITICAL": "#fb7185",
+            "HIGH": "#fbbf24",
+            "MEDIUM": "#60a5fa",
+            "LOW": "#34d399",
+            "INFO": "#a1a1aa"
         },
         title="Incident Progression Sequence"
     )
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-        xaxis=dict(showgrid=True, gridcolor="#1e293b", tickfont=dict(color="#94a3b8")),
-        yaxis=dict(showgrid=True, gridcolor="#1e293b", tickfont=dict(color="#f8fafc")),
-        legend=dict(font=dict(color="#f8fafc"))
+        font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
+        title=dict(font=dict(color="#f4f4f5", size=14)),
+        xaxis=dict(showgrid=True, gridcolor="#22222a", tickfont=dict(color="#a1a1aa")),
+        yaxis=dict(showgrid=True, gridcolor="#22222a", tickfont=dict(color="#f4f4f5")),
+        legend=dict(font=dict(color="#f4f4f5"))
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -85,22 +86,22 @@ def render_timeline_view(session: Session):
     st.markdown("##### Chronological Milestones")
     for idx, e in enumerate(events, start=1):
         sev_color = {
-            "CRITICAL": "#f43f5e",
-            "HIGH": "#f59e0b",
-            "MEDIUM": "#3b82f6",
-            "LOW": "#10b981"
-        }.get(e.severity.value, "#94a3b8")
+            "CRITICAL": "var(--sev-critical)",
+            "HIGH": "var(--sev-high)",
+            "MEDIUM": "var(--sev-medium)",
+            "LOW": "var(--sev-low)"
+        }.get(e.severity.value, "var(--border-strong)")
 
         with st.container():
             st.markdown(
                 f"""
-                <div style="border-left: 3px solid {sev_color}; padding: 10px 14px; margin-bottom: 8px; background: #131d31; border-radius: 0 6px 6px 0; border: 1px solid #1e293b; border-left: 3px solid {sev_color};">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-weight: 600; color: #f8fafc; font-size: 0.92rem;">Step {idx}: [{e.action.value}] {e.event_type.value}</span>
-                        <span style="color: #94a3b8; font-size: 0.8rem;">{e.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC')}</span>
+                <div class="timeline-item" style="--sev-color: {sev_color};">
+                    <div class="timeline-head">
+                        <span class="timeline-title">Step {idx}: [{e.action.value}] {e.event_type.value}</span>
+                        <span class="timeline-time">{e.timestamp.strftime('%Y-%m-%d %H:%M:%S UTC')}</span>
                     </div>
-                    <div style="color: #cbd5e1; font-size: 0.86rem; margin-top: 4px;">{e.message}</div>
-                    <div style="color: #64748b; font-size: 0.74rem; margin-top: 4px;">
+                    <div class="timeline-msg">{e.message}</div>
+                    <div class="timeline-meta">
                         Event ID: <code>{e.event_id}</code> &nbsp;|&nbsp; Actor: <code>{e.username or e.source_ip or 'System'}</code>
                     </div>
                 </div>

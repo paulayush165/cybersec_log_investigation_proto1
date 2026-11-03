@@ -111,7 +111,8 @@ def render_evaluation_view(session: Session):
             fig_cm.update_layout(
                 margin=dict(l=20, r=20, t=40, b=20),
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif")
+                font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
+                title=dict(font=dict(color="#f4f4f5", size=14))
             )
             st.plotly_chart(fig_cm, use_container_width=True)
 
