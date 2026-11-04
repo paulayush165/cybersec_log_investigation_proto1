@@ -256,3 +256,4 @@ class LogFormatDetector:
         detection = cls.detect(text_content)
         parser = detection.parser_class()
         return parser, detection
+
