@@ -44,11 +44,14 @@ coverage.xml
 # Streamlit Local Cache & Credentials
 .streamlit/secrets.toml
 *.log
+!backend/sample_data/*.log
 logs/
 
-# IDE & OS files
+# IDE, Agent & OS files
 .idea/
 .vscode/
+.agents/
+.freebuff/
 *.swp
 *.swo
 *~
@@ -56,9 +59,11 @@ logs/
 Thumbs.db
 desktop.ini
 
-# SpecKit folder
+# SpecKit & Auxiliary / Unessential Files
 .specify/
-
-# Generated PDF documentation and generation script
+other/
 *.pdf
 generate_pdf_documentation.py
+generate_comprehensive_project_report.py
+generate_report_figures.py
+report_assets/

@@ -1,0 +1,10 @@
+Oct 12 14:00:10 srv-linux-01 sshd[10201]: Failed password for invalid user admin from 192.168.1.185 port 41230 ssh2
+Oct 12 14:00:25 srv-linux-01 sshd[10203]: Failed password for invalid user admin from 192.168.1.185 port 41232 ssh2
+Oct 12 14:00:40 srv-linux-01 sshd[10205]: Failed password for invalid user admin from 192.168.1.185 port 41234 ssh2
+Oct 12 14:00:55 srv-linux-01 sshd[10207]: Failed password for invalid user admin from 192.168.1.185 port 41236 ssh2
+Oct 12 14:01:10 srv-linux-01 sshd[10209]: Failed password for invalid user admin from 192.168.1.185 port 41238 ssh2
+Oct 12 14:01:25 srv-linux-01 sshd[10211]: Failed password for invalid user admin from 192.168.1.185 port 41240 ssh2
+Oct 12 14:02:00 srv-linux-01 sshd[10220]: Accepted password for admin from 192.168.1.185 port 41242 ssh2
+Oct 12 14:02:01 srv-linux-01 sshd[10220]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Oct 12 14:04:15 srv-linux-01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/bin/bash
+Oct 12 14:05:30 srv-linux-01 useradd[10340]: new user: name=backdoor_user, UID=1002, GID=1002, home=/home/backdoor_user, shell=/bin/bash
