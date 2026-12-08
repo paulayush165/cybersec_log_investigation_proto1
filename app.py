@@ -13,6 +13,7 @@ from frontend.views.timeline import render_timeline_view
 from frontend.views.evidence import render_evidence_view
 from frontend.views.ai_copilot import render_ai_copilot_view
 from frontend.views.evaluation import render_evaluation_view
+from frontend.theme import current_mode, light_css
 
 # Streamlit Page Config
 st.set_page_config(
@@ -25,11 +26,17 @@ st.set_page_config(
 # Initialize database schema
 init_db()
 
-# Load Custom Enterprise CSS
+# Appearance: dark is the baseline palette in styles.css; light layers token overrides on top.
+# The mode is mirrored into the URL so it survives a reload.
+st.session_state.setdefault("theme_light", st.query_params.get("theme") == "light")
+
 css_path = os.path.join(os.path.dirname(__file__), "frontend", "styles.css")
 if os.path.exists(css_path):
     with open(css_path, "r", encoding="utf-8") as f:
         st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+
+if current_mode() == "light":
+    st.markdown(light_css(), unsafe_allow_html=True)
 
 # Sidebar Branding
 st.sidebar.markdown(
@@ -41,6 +48,15 @@ st.sidebar.markdown(
     """,
     unsafe_allow_html=True
 )
+
+# Appearance switch
+st.sidebar.markdown('<div class="theme-label">Appearance</div>', unsafe_allow_html=True)
+st.sidebar.toggle("☀️ Light mode", key="theme_light")
+
+if st.session_state["theme_light"] and st.query_params.get("theme") != "light":
+    st.query_params["theme"] = "light"
+elif not st.session_state["theme_light"] and "theme" in st.query_params:
+    del st.query_params["theme"]
 
 # Navigation Options
 navigation_options = [
@@ -68,7 +84,7 @@ def _on_nav_change():
 
 current_idx = navigation_options.index(st.session_state["nav_page"])
 
-st.sidebar.markdown("<div style='font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 0.5rem;'>Navigation</div>", unsafe_allow_html=True)
+st.sidebar.markdown('<div class="nav-label">Navigation</div>', unsafe_allow_html=True)
 
 selected_view = st.sidebar.radio(
     "Navigation Menu",

@@ -34,6 +34,16 @@
     --sev-low: #34d399;
     --sev-info: #a1a1aa;
 
+    /* Tints & depth (tokens so light mode can flip the whole UI) */
+    --tint-1: rgba(255, 255, 255, 0.03);
+    --tint-2: rgba(255, 255, 255, 0.05);
+    --sheen: rgba(255, 255, 255, 0.14);
+    --glow: rgba(124, 140, 255, 0.06);
+    --shadow: rgba(0, 0, 0, 0.9);
+    --scroll-thumb: #26262e;
+    --scroll-thumb-hover: #34343e;
+    --code-text: #dfe0ea;
+
     /* Shape */
     --radius-xl: 16px;
     --radius-lg: 12px;
@@ -128,7 +138,7 @@ body,
 }
 
 [data-testid="stAppViewContainer"] {
-    background-image: radial-gradient(900px 520px at 12% -12%, rgba(124, 140, 255, 0.06) 0%, rgba(124, 140, 255, 0) 70%);
+    background-image: radial-gradient(900px 520px at 12% -12%, var(--glow) 0%, transparent 70%);
 }
 
 [data-testid="stMain"] {
@@ -175,13 +185,13 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #26262e;
+    background: var(--scroll-thumb);
     border-radius: 8px;
     border: 3px solid var(--bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #34343e;
+    background: var(--scroll-thumb-hover);
 }
 
 /* --------------------------------------------------------------------------
@@ -314,6 +324,39 @@ footer {
     background: var(--accent);
 }
 
+.theme-label,
+.nav-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin: 0 0 0.4rem 0.25rem;
+}
+
+/* Off state of the appearance switch follows the palette; the on state keeps
+   Streamlit's accent fill, which reads well in both modes. */
+[data-testid="stCheckbox"].stCheckbox label:has(input:not(:checked)) > div:first-of-type {
+    background-color: var(--tint-2) !important;
+    box-shadow: inset 0 0 0 1px var(--border-strong) !important;
+}
+
+[data-testid="stCheckbox"].stCheckbox label:has(input:not(:checked)) > div:first-of-type > div {
+    background-color: var(--text-secondary) !important;
+}
+
+[data-testid="stCheckbox"].stCheckbox label:has(input:checked) > div:first-of-type {
+    background-color: var(--accent) !important;
+}
+
+[data-testid="stCheckbox"].stCheckbox label:has(input:checked) > div:first-of-type > div {
+    background-color: var(--on-accent) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stCheckbox"] {
+    margin-bottom: 1.1rem;
+}
+
 .sidebar-footer {
     padding-top: 1.2rem;
     border-top: 1px solid var(--border);
@@ -327,7 +370,7 @@ footer {
     font-size: 0.72rem;
     font-weight: 500;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--tint-1);
     padding: 4px 10px;
     border-radius: 999px;
     border: 1px solid var(--border);
@@ -339,7 +382,7 @@ footer {
     height: 6px;
     border-radius: 50%;
     background-color: var(--sev-low);
-    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.12);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sev-low) 15%, transparent);
     animation: softPulse 2.8s ease-in-out infinite;
 }
 
@@ -429,7 +472,7 @@ hr {
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     background:
-        radial-gradient(120% 160% at 6% -30%, rgba(124, 140, 255, 0.10) 0%, rgba(124, 140, 255, 0) 62%),
+        radial-gradient(120% 160% at 6% -30%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 62%),
         var(--bg-elevated);
 }
 
@@ -440,7 +483,7 @@ hr {
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    background: linear-gradient(90deg, transparent, var(--sheen), transparent);
 }
 
 .hero-badge {
@@ -452,7 +495,7 @@ hr {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint-2);
     border: 1px solid var(--border);
     padding: 4px 10px;
     border-radius: 999px;
@@ -573,7 +616,7 @@ hr {
 .pipeline-step {
     height: 100%;
     padding: 1rem 1.1rem;
-    background: rgba(255, 255, 255, 0.012);
+    background: var(--tint-1);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     transition: border-color 0.22s var(--ease), background-color 0.22s var(--ease);
@@ -675,7 +718,7 @@ hr {
     font-weight: 500;
     letter-spacing: 0.02em;
     color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint-2);
     border: 1px solid var(--border);
 }
 
@@ -686,7 +729,7 @@ hr {
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    background: rgba(255, 255, 255, 0.015);
+    background: var(--tint-1);
 }
 
 .footer-title {
@@ -723,32 +766,32 @@ hr {
 
 .badge-critical {
     color: var(--sev-critical);
-    background: rgba(251, 113, 133, 0.10);
-    border-color: rgba(251, 113, 133, 0.22);
+    background: color-mix(in srgb, var(--sev-critical) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sev-critical) 26%, transparent);
 }
 
 .badge-high {
     color: var(--sev-high);
-    background: rgba(251, 191, 36, 0.10);
-    border-color: rgba(251, 191, 36, 0.22);
+    background: color-mix(in srgb, var(--sev-high) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sev-high) 26%, transparent);
 }
 
 .badge-medium {
     color: var(--sev-medium);
-    background: rgba(96, 165, 250, 0.10);
-    border-color: rgba(96, 165, 250, 0.22);
+    background: color-mix(in srgb, var(--sev-medium) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sev-medium) 26%, transparent);
 }
 
 .badge-low {
     color: var(--sev-low);
-    background: rgba(52, 211, 153, 0.10);
-    border-color: rgba(52, 211, 153, 0.22);
+    background: color-mix(in srgb, var(--sev-low) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sev-low) 26%, transparent);
 }
 
 .badge-info {
     color: var(--sev-info);
-    background: rgba(161, 161, 170, 0.10);
-    border-color: rgba(161, 161, 170, 0.22);
+    background: color-mix(in srgb, var(--sev-info) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sev-info) 26%, transparent);
 }
 
 .evidence-callout,
@@ -763,12 +806,12 @@ hr {
 }
 
 .evidence-callout {
-    background: rgba(52, 211, 153, 0.045);
+    background: color-mix(in srgb, var(--sev-low) 7%, transparent);
     border-left-color: var(--sev-low);
 }
 
 .inference-callout {
-    background: rgba(124, 140, 255, 0.045);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
     border-left-color: var(--accent);
 }
 
@@ -793,12 +836,12 @@ hr {
     margin-bottom: 1.25rem;
     padding: 0.85rem 1.1rem;
     background: var(--bg-elevated);
-    border: 1px solid rgba(52, 211, 153, 0.24);
+    border: 1px solid color-mix(in srgb, var(--sev-low) 30%, transparent);
     border-radius: var(--radius-md);
 }
 
 .audit-banner.is-warn {
-    border-color: rgba(251, 191, 36, 0.26);
+    border-color: color-mix(in srgb, var(--sev-high) 30%, transparent);
 }
 
 .audit-title {
@@ -881,7 +924,7 @@ button[data-testid="stBaseButton-primary"] * {
 button[data-testid="stBaseButton-primary"]:hover {
     background: var(--accent-hover) !important;
     transform: translateY(-1px);
-    box-shadow: 0 8px 22px -12px rgba(124, 140, 255, 0.85) !important;
+    box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--accent) 80%, transparent) !important;
 }
 
 button[data-testid="stBaseButton-primary"]:active {
@@ -918,7 +961,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
 [data-baseweb="input"]:focus-within,
 [data-baseweb="select"] > div:focus-within {
     border-color: var(--border-accent) !important;
-    box-shadow: 0 0 0 3px rgba(124, 140, 255, 0.10) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent) !important;
 }
 
 [data-baseweb="select"] input,
@@ -933,7 +976,7 @@ button[data-testid="stBaseButton-secondary"]:hover {
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border) !important;
     border-radius: var(--radius-sm) !important;
-    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9) !important;
+    box-shadow: 0 18px 40px -20px var(--shadow) !important;
 }
 
 [role="option"]:hover {
@@ -1061,12 +1104,12 @@ button[data-testid="stBaseButton-secondary"]:hover {
 
 code {
     font-family: var(--font-mono) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: var(--tint-2) !important;
     border: 1px solid var(--border) !important;
     border-radius: 4px !important;
     padding: 0.12rem 0.34rem !important;
     font-size: 0.82em !important;
-    color: #dfe0ea !important;
+    color: var(--code-text) !important;
 }
 
 pre {

@@ -6,11 +6,14 @@ from sqlalchemy.orm import Session
 
 from backend.database.repositories import EventRepository, DetectionRepository, IncidentRepository
 from frontend.components import render_metric_card, render_incident_card
+from frontend.theme import chart_theme
 
 
 def render_overview_view(session: Session):
     st.markdown("<div class='page-title'>📊 SOC Operations & Telemetry</div>", unsafe_allow_html=True)
     st.markdown("<div class='page-caption'>Real-time threat landscape, severity distribution, and active incident triage.</div>", unsafe_allow_html=True)
+
+    chart = chart_theme()
     
     event_repo = EventRepository(session)
     detection_repo = DetectionRepository(session)
@@ -49,20 +52,14 @@ def render_overview_view(session: Session):
                 names="Severity",
                 values="Count",
                 color="Severity",
-                color_discrete_map={
-                    "CRITICAL": "#fb7185",
-                    "HIGH": "#fbbf24",
-                    "MEDIUM": "#60a5fa",
-                    "LOW": "#34d399",
-                    "INFO": "#a1a1aa"
-                },
+                color_discrete_map=chart["severity"],
                 hole=0.55
             )
             fig_sev.update_layout(
                 margin=dict(l=20, r=20, t=20, b=20),
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-                legend=dict(font=dict(color="#f4f4f5"))
+                font=dict(color=chart["text"], family=chart["font"]),
+                legend=dict(font=dict(color=chart["strong"]))
             )
             st.plotly_chart(fig_sev, use_container_width=True)
         else:
@@ -85,9 +82,9 @@ def render_overview_view(session: Session):
                 margin=dict(l=20, r=20, t=20, b=20),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#94a3b8", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-                xaxis=dict(gridcolor="#22222a", tickfont=dict(color="#a1a1aa")),
-                yaxis=dict(tickfont=dict(color="#f4f4f5"))
+                font=dict(color=chart["text"], family=chart["font"]),
+                xaxis=dict(gridcolor=chart["grid"], tickfont=dict(color=chart["text"])),
+                yaxis=dict(tickfont=dict(color=chart["strong"]))
             )
             st.plotly_chart(fig_rules, use_container_width=True)
         else:

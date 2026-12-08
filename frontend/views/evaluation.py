@@ -12,12 +12,14 @@ from backend.correlation.engine import CorrelationEngine
 from backend.ai.service import AIInvestigationService
 from backend.evaluation.benchmark import BenchmarkEvaluator
 from frontend.components import render_metric_card
+from frontend.theme import chart_theme
 
 
 def render_evaluation_view(session: Session):
     st.markdown("<div class='page-title'>⚡ Performance & Accuracy Benchmark</div>", unsafe_allow_html=True)
     st.markdown("<div class='page-caption'>Comprehensive quantitative metrics evaluating threat detection accuracy, latency, and AI citation grounding fidelity against ground-truth datasets.</div>", unsafe_allow_html=True)
 
+    chart = chart_theme()
     evaluator = BenchmarkEvaluator()
     detection_engine = DetectionEngine()
     correlation_engine = CorrelationEngine()
@@ -111,9 +113,10 @@ def render_evaluation_view(session: Session):
             fig_cm.update_layout(
                 margin=dict(l=20, r=20, t=40, b=20),
                 paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-                title=dict(font=dict(color="#f4f4f5", size=14))
+                font=dict(color=chart["text"], family=chart["font"]),
+                title=dict(font=dict(color=chart["strong"], size=14))
             )
+            fig_cm.update_traces(textfont=dict(color=chart["strong"]))
             st.plotly_chart(fig_cm, use_container_width=True)
 
         with col_table:

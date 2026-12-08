@@ -45,19 +45,19 @@ def render_upload_view(session: Session):
 
             st.markdown(
                 f"""
-                <div class="sec-card" style="border-left: 3px solid #7c8cff; margin-top: 1rem; margin-bottom: 1.2rem;">
+                <div class="sec-card" style="border-left: 3px solid var(--accent); margin-top: 1rem; margin-bottom: 1.2rem;">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
                         <div>
-                            <span style="color: #7c8cff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">
+                            <span style="color: var(--accent); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">
                                 ⚡ Auto-Analyzed Environment
                             </span>
-                            <h4 style="margin: 2px 0 0 0; color: #f4f4f5; font-size: 1.05rem;">{det_result.display_name}</h4>
+                            <h4 style="margin: 2px 0 0 0; color: var(--text); font-size: 1.05rem;">{det_result.display_name}</h4>
                         </div>
-                        <span class="badge" style="background: rgba(124, 140, 255, 0.15); color: #97a4ff; border: 1px solid rgba(124, 140, 255, 0.35);">
+                        <span class="badge" style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border-accent);">
                             Confidence: {det_result.confidence:.0%}
                         </span>
                     </div>
-                    <p style="margin: 8px 0 0 0; color: #a1a1aa; font-size: 0.83rem;">
+                    <p style="margin: 8px 0 0 0; color: var(--text-secondary); font-size: 0.83rem;">
                         {det_result.reason}
                     </p>
                 </div>

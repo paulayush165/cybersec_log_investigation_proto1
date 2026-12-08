@@ -5,11 +5,14 @@ import plotly.express as px
 from sqlalchemy.orm import Session
 
 from backend.database.repositories import IncidentRepository
+from frontend.theme import chart_theme
 
 
 def render_timeline_view(session: Session):
     st.markdown("<div class='page-title'>⏱️ Incident Timeline Visualizer</div>", unsafe_allow_html=True)
     st.markdown("<div class='page-caption'>Interactive chronological reconstruction of constituent events across the incident lifecycle.</div>", unsafe_allow_html=True)
+
+    chart = chart_theme()
 
     incident_repo = IncidentRepository(session)
     incidents = incident_repo.get_all()
@@ -62,23 +65,17 @@ def render_timeline_view(session: Session):
         color="Severity",
         size=[12] * len(df),
         hover_data=["Order", "Action", "Actor / User", "Message"],
-        color_discrete_map={
-            "CRITICAL": "#fb7185",
-            "HIGH": "#fbbf24",
-            "MEDIUM": "#60a5fa",
-            "LOW": "#34d399",
-            "INFO": "#a1a1aa"
-        },
+        color_discrete_map=chart["severity"],
         title="Incident Progression Sequence"
     )
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#a1a1aa", family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"),
-        title=dict(font=dict(color="#f4f4f5", size=14)),
-        xaxis=dict(showgrid=True, gridcolor="#22222a", tickfont=dict(color="#a1a1aa")),
-        yaxis=dict(showgrid=True, gridcolor="#22222a", tickfont=dict(color="#f4f4f5")),
-        legend=dict(font=dict(color="#f4f4f5"))
+        font=dict(color=chart["text"], family=chart["font"]),
+        title=dict(font=dict(color=chart["strong"], size=14)),
+        xaxis=dict(showgrid=True, gridcolor=chart["grid"], tickfont=dict(color=chart["text"])),
+        yaxis=dict(showgrid=True, gridcolor=chart["grid"], tickfont=dict(color=chart["strong"])),
+        legend=dict(font=dict(color=chart["strong"]))
     )
     st.plotly_chart(fig, use_container_width=True)
 
